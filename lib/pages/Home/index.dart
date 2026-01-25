@@ -15,6 +15,8 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  //分类列表
+  List<CategoryItem> _categoryList = [];
   List<BannerItem> _bannerlist = [
     // BannerItem(
     //   id: "1", 
@@ -38,7 +40,7 @@ class _HomeViewState extends State<HomeView> {
       //放置分类组件
       SliverToBoxAdapter(child: SizedBox(height: 10)), //间距
       //SliverGrid和SliverList只能纵向排列
-      SliverToBoxAdapter(child: HmCategory()), //分类组件
+      SliverToBoxAdapter(child: HmCategory(categoryList: _categoryList)), //分类组件
 
       SliverToBoxAdapter(child: SizedBox(height: 10)), //间距
 
@@ -66,11 +68,21 @@ class _HomeViewState extends State<HomeView> {
   void initState() {
     super.initState();
     _getBannerList();
+    _getCategoryList();
   }
-void _getBannerList () async {
-  _bannerlist = await getBannerListAPI();
-  setState(() {});
-}
+
+  //获取轮播图列表
+  Future<void> _getBannerList () async {
+    _bannerlist = await getBannerListAPI();
+    setState(() {});
+  }
+
+  //获取分类列表
+  Future<void> _getCategoryList () async {
+    _categoryList = await getCategoryListAPI();
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(slivers: _getScrollChildren()); //sliver家族的内容
