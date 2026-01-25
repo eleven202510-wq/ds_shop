@@ -30,7 +30,7 @@ class _HmsliderState extends State<HmSlider> {
           );
         }), 
         options: CarouselOptions(
-          autoPlayInterval: Duration(seconds: 3), //默认3秒
+          autoPlayInterval: Duration(seconds: 5), //默认3秒
           height: 300,
           viewportFraction: 1, 
           autoPlay: true, //开启自动轮播
